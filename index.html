@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pawantripathi.com/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Pawan Tripathi", "url": "https://pawantripathi.com", "image": "https://pawantripathi.com/pawan.jpg", "jobTitle": "Presales Solution Architect", "knowsAbout": ["Microsoft Azure", "Generative AI", "Retrieval augmented generation", "Cloud architecture", "Presales", "Bid management"], "sameAs": ["https://www.linkedin.com/in/pawanthegodfather"]}</script>
 <link rel="canonical" href="https://pawantripathi.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230b1430'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23c9a24a'%3EPT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,7 +141,7 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 <p class="tag">From the blog</p>
 <h2>Why most AI pilots never reach production</h2>
 <p class="first">Almost every organisation I speak to has run an AI pilot. Far fewer have one running in production. The gap is rarely about the model. It is about data that is trusted every day, an owner who answers for the outcome, and a number agreed before the pilot starts.</p>
-<a href="#ai-pilots-stall">Read the full post</a>
+<a href="/blog/ai-pilots-stall/">Read the full post</a>
 </div></div>
 
 <style>
@@ -373,7 +374,7 @@ const posts=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const card=p=>`<a class="card" href="#${p.id}"><span class="tag">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><span class="meta">${esc(p.d)} · ${p.r} min read</span></a>`;
+const card=p=>`<a class="card" href="/blog/${p.id}/"><span class="tag">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><span class="meta">${esc(p.d)} · ${p.r} min read</span></a>`;
 $('latest').innerHTML=posts.slice(0,3).map(card).join('');
 $('topics').innerHTML=topics.map(t=>`<div class="topic"><i></i><b>${esc(t.n)}</b><span>${esc(t.d)}</span></div>`).join('');
 let filter='All';
@@ -442,7 +443,8 @@ const route=()=>{
  const v=p?'post':(views.includes(h)?h:'home');
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(p?'blog':v)));
- if(p){
+ if(p){location.replace('/blog/'+p.id+'/');return;}
+ if(false){
   const body=p.b.map((x,i)=>x.startsWith('## ')?`<h2>${esc(x.slice(3))}</h2>`:`<p${i?'':' class="first"'}>${esc(x)}</p>`).join('');
   $('article').innerHTML=`<span class="tag">${esc(p.k)}</span><h1>${esc(p.t)}</h1><div class="meta">By Pawan Tripathi · ${esc(p.d)} · ${p.r} min read</div><div class="prose">${body}<div class="sig"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><text x="32" y="41" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-weight="600" fill="currentColor">PT</text></svg>Pawan</div></div>`;
  }

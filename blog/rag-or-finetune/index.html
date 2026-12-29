@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG or fine tuning? A simple way to decide | Pawan Tripathi</title>
+<meta name="description" content="Two common ways to make a model useful for your business. One question usually settles which to use.">
+<link rel="canonical" href="https://pawantripathi.com/blog/rag-or-finetune/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pawantripathi.com/blog/rag-or-finetune/">
+<meta property="og:title" content="RAG or fine tuning? A simple way to decide">
+<meta property="og:description" content="Two common ways to make a model useful for your business. One question usually settles which to use.">
+<meta property="og:image" content="https://pawantripathi.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pawantripathi.com/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "RAG or fine tuning? A simple way to decide", "description": "Two common ways to make a model useful for your business. One question usually settles which to use.", "datePublished": "2026-12-23", "author": {"@type": "Person", "name": "Pawan Tripathi", "url": "https://pawantripathi.com"}, "image": "https://pawantripathi.com/og.jpg", "mainEntityOfPage": "https://pawantripathi.com/blog/rag-or-finetune/"}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230b1430'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23c9a24a'%3EPT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1430;--bg2:#111d42;--card:#0f1a3c;--ink:#f3ead8;--mute:#bdb5a2;--gold:#c9a24a;--gold2:#e9d7a0;--line:rgba(201,162,74,.38)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .35em}
+a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;flex-wrap:wrap;padding-block:8px}
+.mast{display:flex;align-items:center;gap:14px;text-decoration:none}.crest{width:50px;height:50px;flex:none}
+.name{font:600 clamp(26px,3.4vw,34px)/1 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;padding:10px 12px;opacity:.82;border-bottom:1px solid transparent}
+nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:20}
+.post{padding:48px 0 40px}.art{max-width:720px;margin:0 auto}
+.back{display:inline-block;margin-bottom:24px}
+.tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold)}
+.post h1{font-size:clamp(38px,5.4vw,58px)}
+.meta{font-size:15px;color:var(--mute);margin:10px 0 30px}
+.art p{font-size:18.5px;margin:0 0 1.15em}.art h2{font-size:32px;margin:1.5em 0 .4em;color:var(--gold2)}
+.first::first-letter{float:left;font:600 82px/.8 "Cormorant Garamond",serif;color:var(--gold);padding:8px 10px 0 0}
+.sig{display:flex;align-items:center;gap:12px;margin:30px 0 10px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--gold)}.sig svg{width:40px;height:40px}
+.share{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0;padding:20px 0;border-block:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:500 15px Jost,sans-serif;text-decoration:none;background:var(--gold);color:var(--bg);border:1px solid var(--gold);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.next{padding:40px 0 56px;background:var(--bg2);border-top:1px solid var(--line)}
+.next h2{text-align:center;font-size:36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin-top:20px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
+.card::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);opacity:.6;pointer-events:none}.card:hover{border-color:var(--gold)}
+.card h3{font-size:26px;margin:0}.card p{margin:0;color:var(--mute);font-size:16px}
+footer{padding:44px 0;border-top:1px solid var(--line);text-align:center}footer .crest{width:56px;height:56px;margin:0 auto 10px;display:block}
+footer p{color:var(--mute);font-size:14px;margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><div class="wrap"><a class="mast" href="/"><svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#c9a24a" stroke-width="1.5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c9a24a" stroke-width=".8"/><text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="600" fill="#c9a24a">PT</text></svg><span class="name">Pawan Tripathi</span></a>
+<nav><a href="/">Home</a><a class="on" href="/#blog">Blog</a><a href="/#lab">Lab</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></div></header>
+<main class="post"><div class="wrap"><article class="art">
+<a class="back" href="/#blog">Back to all posts</a>
+<p class="tag">AI</p>
+<h1>RAG or fine tuning? A simple way to decide</h1>
+<div class="meta">By Pawan Tripathi · December 2026 · 4 min read</div>
+<p class="first">When an organisation wants an AI model to work with its own information, two options come up almost every time: retrieval augmented generation, usually called RAG, and fine tuning. They are often discussed as rivals. In practice they solve different problems.</p><h2>What RAG does</h2><p>With RAG, the model looks things up before it answers. When someone asks a question, the system searches your documents, picks the most relevant passages and hands them to the model along with the question. The model then answers using that material, and can point to where the answer came from.</p><p>RAG is a good fit when your information changes often, when people need to see the source, and when different users should only see the documents they are allowed to see. Updating it is as simple as updating the documents.</p><h2>What fine tuning does</h2><p>Fine tuning trains a model further on your own examples, so it changes how it behaves. It is useful for a consistent tone or format, for a narrow specialised task, or for getting reliable results with shorter prompts.</p><p>What fine tuning is not good at is keeping facts up to date. Knowledge learned during training does not change when your policies do, and it cannot show its sources.</p><h2>The one question</h2><p>Ask this: is the problem what the model knows, or how the model behaves? If the model is missing your knowledge, start with RAG. If it knows enough but responds in the wrong way, try better prompts first, then consider fine tuning.</p><h2>What I usually recommend</h2><p>Start with good prompts. Add RAG when the model needs your knowledge. Consider fine tuning only when there is a clear behaviour gap that prompts cannot close. Some mature solutions use both, but very few need fine tuning on day one.</p><p>On Azure, a common pattern pairs Azure AI Search as the retrieval layer with a model deployed in Microsoft Foundry, which also offers fine tuning for supported models. The architecture is simple to explain, quick to start and easy to grow.</p>
+<div class="sig"><svg  viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#c9a24a" stroke-width="1.5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c9a24a" stroke-width=".8"/><text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="600" fill="#c9a24a">PT</text></svg>Pawan</div>
+<div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://pawantripathi.com/blog/rag-or-finetune/" target="_blank" rel="noopener">Share on LinkedIn</a><button class="btn alt" type="button" id="copy">Copy link</button></div>
+</article></div></main>
+<section class="next"><div class="wrap"><h2>Read next</h2><div class="cards"><a class="card" href="/blog/ai-pilots-stall/"><span class="tag">AI</span><h3>Why most AI pilots never reach production</h3><p>The model is rarely the problem. Data, ownership, success measures and cost usually are.</p></a><a class="card" href="/blog/landing-zone-plain/"><span class="tag">Azure</span><h3>An Azure landing zone, explained in plain words</h3><p>Before you move a single workload, you need the foundations. Here is what that means, without the jargon.</p></a></div></div></section>
+<footer><div class="wrap"><svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#c9a24a" stroke-width="1.5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c9a24a" stroke-width=".8"/><text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="600" fill="#c9a24a">PT</text></svg><div class="name" style="font-size:26px">Pawan Tripathi</div>
+<p>Clear thinking on cloud and AI · <a href="https://www.linkedin.com/in/pawanthegodfather" target="_blank" rel="noopener">LinkedIn</a> · pavsforazure@gmail.com</p></div></footer>
+<script>
+{
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+const c=document.getElementById('copy');
+c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://pawantripathi.com/blog/rag-or-finetune/');c.textContent='Link copied';}catch(err){c.textContent='https://pawantripathi.com/blog/rag-or-finetune/';}});
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "08298412a26140ec83a6fe3aee7f9b10"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
