@@ -49,21 +49,21 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 <a class="mast" href="#home">
 <svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="var(--gold)" stroke-width="1.5"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--gold)" stroke-width=".8"/><text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="600" fill="var(--gold)">PT</text><path d="M32 6l1.6 3h-3.2zM32 58l1.6-3h-3.2z" fill="var(--gold)"/></svg>
 <span class="name">Pawan Tripathi</span></a>
-<nav id="nav"><a href="#home">Home</a><a href="#blog">Blog</a><a href="#lab">Lab</a><a href="/honours/">Honours</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#blog">Blog</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
 <section data-view="home">
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:64px 0 56px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:56px}
 .kick{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold);margin:0 0 10px}
 .hero h1{font-size:clamp(38px,5.2vw,62px)}
 .hero p{font-size:19px;color:var(--mute);max-width:32em}
-.cred{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;border-block:1px solid var(--line)}
-.cred div{padding:14px 22px 14px 0;margin-right:22px;border-right:1px solid var(--line)}
-.cred div:last-child{border:0;margin:0}
-.cred b{display:block;font:600 28px/1.1 "Cormorant Garamond",serif;color:var(--gold)}
-.cred span{font-size:14px;color:var(--mute)}
+.cred{display:grid;grid-template-columns:auto auto auto;margin-top:26px;border-block:1px solid var(--line)}
+.cred div{padding:12px clamp(6px,2.2vw,16px);border-left:1px solid var(--line)}
+.cred div:first-child{padding-left:0;border-left:0}
+.cred b{display:block;font:600 clamp(13px,3.6vw,21px)/1.15 "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap}
+.cred span{font-size:12px;color:var(--mute);white-space:nowrap}
 .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;font-weight:500;text-decoration:none;background:var(--gold);color:var(--bg);border:1px solid var(--gold);transition:box-shadow .3s}
 .btn:hover{box-shadow:0 0 0 4px rgba(201,162,74,.25)}
@@ -77,7 +77,7 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 <p class="kick">Notes on cloud and AI</p>
 <h1>Bridging the gap from scope of work to statement of work.</h1>
 <p>I turn complex cloud and AI ambitions into clear, winnable solutions that leaders can approve with confidence.</p>
-<div class="cred"><div><b>15</b><span>years of experience</span></div><div><b>$5M to $20M</b><span>deals led</span></div><div><b>US state and commercial</b><span>clients served</span></div></div>
+<div class="cred"><div><b>15 years</b><span>experience</span></div><div><b>$5M to $20M</b><span>deals led</span></div><div><b>US state and commercial</b><span>clients</span></div></div>
 <div class="btns"><a class="btn" href="Pawan_Tripathi_CV.pdf" download>Download CV</a><a class="btn alt" href="#blog">Read the blog</a></div>
 </div>
 <div class="art rise" aria-label="A sailboat on calm water under a starlit sky, with a constellation of connected stars">
@@ -184,13 +184,13 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 </style>
 <div class="band alt"><div class="wrap intro rise">
 <div class="frame"><img src="pawan.jpg" alt="Pawan Tripathi" width="220" height="275"></div>
-<div><h2>About Pawan</h2><p>I'm a senior presales consultant working across cloud, data and AI. I help organisations decide what to build, why, and how, and then explain it so everyone in the room can say yes with confidence.</p><a href="#about">Read more about me</a></div>
+<div><h2>About Pawan</h2><p>I'm a senior presales consultant working across cloud, data and AI. I help organisations decide what to build, why, and how, and then explain it so everyone in the room can say yes with confidence.</p><a href="#about">Read more about me</a> · <a href="#journey">See my journey</a></div>
 </div></div>
 </section>
 
 <section data-view="blog" hidden>
 <style>
-.page{padding:56px 0 72px}
+.page{padding-top:56px;padding-bottom:72px}
 .page h1{font-size:clamp(42px,5.4vw,60px)}
 .lead{font-size:19px;color:var(--mute);max-width:36em;margin:0 0 30px}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
@@ -260,6 +260,44 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 <div><b>AI</b><span>Generative AI, RAG and agents</span></div>
 <div><b>Presales</b><span>Solutions, proposals and storytelling</span></div>
 </div>
+<div id="journeyBlock" style="scroll-margin-top:150px">
+<h2>My journey</h2>
+<p>Fifteen years, four chapters, one direction: from enterprise consulting to shaping cloud, data and AI deals.</p>
+</div>
+</div></div>
+<style>
+.voy{position:relative;max-width:980px;margin:10px auto 0;padding:10px 0}
+.voy::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(transparent,var(--gold) 6%,var(--gold) 94%,transparent)}
+.stop{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin:0 0 34px}
+.stop .card2{position:relative;padding:24px 26px;background:var(--card);border:1px solid var(--line)}
+.stop .card2::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);opacity:.6;pointer-events:none}
+.stop:nth-child(odd) .card2{grid-column:1}.stop:nth-child(even) .card2{grid-column:2}
+.star{position:absolute;left:50%;top:22px;width:22px;height:22px;transform:translateX(-50%);color:var(--gold);background:var(--bg)}
+.yr2{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:19px}
+.card2 h3{font-size:28px;margin:4px 0 2px}
+.role{font-size:15px;color:var(--gold2);margin:0 0 10px}
+.card2 ul{margin:0;padding-left:18px;color:var(--mute);font-size:16px}
+.card2 li{margin:4px 0}
+.stop.now .card2{border-color:var(--gold)}
+@media(max-width:760px){.voy::before{left:14px}.stop{grid-template-columns:1fr;padding-left:40px}.stop .card2{grid-column:1!important}.star{left:14px}}
+</style>
+<div class="wrap"><div class="voy" id="voy"></div></div>
+<style>
+.hoh{position:relative;margin:40px auto 0;max-width:980px;padding:34px 28px;text-align:center;border:1px solid var(--gold);background:var(--card)}
+.hoh::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);opacity:.7;pointer-events:none}
+.hoh h2{font-size:clamp(30px,4vw,40px);margin:4px 0 8px}
+.hoh p{color:var(--mute);margin:0 auto 6px;max-width:34em}
+.thumbs{display:flex;justify-content:center;gap:12px;margin:18px 0 6px;flex-wrap:wrap}
+.thumbs img{height:110px;width:auto;border:3px solid var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+</style>
+<div class="wrap"><div class="hoh">
+<p class="tag">Recognition</p>
+<h2>Hall of Honours</h2>
+<p>Customer Delight Award 2026, and Extra Mile Awards in consecutive quarters of 2024.</p>
+<div class="thumbs"><img src="honours/customer-delight-2026.jpg" alt="Customer Delight Award 2026" loading="lazy"><img src="honours/extra-mile-q2-2024.jpg" alt="Extra Mile Award Q2 2024" loading="lazy"><img src="honours/extra-mile-q1-2024.jpg" alt="Extra Mile Award Q1 2024" loading="lazy"></div>
+<a class="btn" href="/honours/">Walk the hall</a>
+</div></div>
+<div class="wrap page" style="padding-top:40px"><div class="prose">
 <h2>Why this blog</h2>
 <p>Technology moves fast, and the useful lessons are easy to lose. Writing them down helps me think more clearly, and I hope it helps you too. Expect short posts, plain language and real examples.</p>
 <h2>Certifications and learning</h2>
@@ -444,13 +482,23 @@ $('atabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 drawArch();
 $('learn').innerHTML=learn.map(l=>`<div><span>${esc(l[0])}</span><b>${esc(l[1])}</b><em>${esc(l[2])}</em>${l[3]?`<a href="${esc(l[3])}" target="_blank" rel="noopener" style="font-size:14px">View certificate</a>`:''}</div>`).join('');
 $('recs').innerHTML=recs.length?'<h2>Recommendations</h2>'+recs.map(r=>`<div class="quote"><p>“${esc(r[0])}”</p><span>${esc(r[1])}</span></div>`).join(''):'';
+
+const voyage=[
+ {y:'2023 to now',t:'Cloud, data and AI deals',r:'Presales Specialist, AgreeYa Solutions (a Computacenter company)',p:['Own U.S. state and commercial deals worth $5M to $20M+','Shape Azure, data and AI solutions, from scope of work to statement of work','Extra Mile Award in Q1 and Q2 2024; Customer Delight Award (team) in 2026'],now:1},
+ {y:'2020 to 2023',t:'Scaling up for the U.S. public sector',r:'Senior Analyst (Presales), V Group Inc.',p:['High volume RFP, RFI and IDIQ responses across Health, Labor and Education','Capture planning, compliance matrices and proposal development']},
+ {y:'2017 to 2020',t:'Into presales',r:'Senior Process Coordinator (Presales), Java R&D',p:['Owned the sales process from requirement gathering to solution design and SOW','Built structured bid workflows in Jira and Confluence']},
+ {y:'2011 to 2017',t:'Foundations in enterprise consulting',r:'Consultant, Wipro Technologies',p:['Enterprise engagements for energy and utilities clients including Origin Energy, Contact Energy, Synergy and BP']},
+];
+const starSvg='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.5 6.8L12 17l-5.5 3.5L8 13.7 3 9.3l6.4-.7z" fill="currentColor"/></svg>';
+$('voy').innerHTML=voyage.map(v=>`<div class="stop rise${v.now?' now':''}">${starSvg}<div class="card2"><span class="yr2">${esc(v.y)}</span><h3>${esc(v.t)}</h3><p class="role">${esc(v.r)}</p><ul>${v.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1});
 document.querySelectorAll('.rise').forEach(el=>io.observe(el));
 const views=['home','blog','lab','about','contact'];
 const route=()=>{
  const h=location.hash.slice(1)||'home';
  const p=posts.find(x=>x.id===h);
- const v=p?'post':(views.includes(h)?h:'home');
+ const j=h==='journey';
+ const v=p?'post':(j?'about':(views.includes(h)?h:'home'));
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(p?'blog':v)));
  if(p){location.replace('/blog/'+p.id+'/');return;}
@@ -458,7 +506,7 @@ const route=()=>{
   const body=p.b.map((x,i)=>x.startsWith('## ')?`<h2>${esc(x.slice(3))}</h2>`:`<p${i?'':' class="first"'}>${esc(x)}</p>`).join('');
   $('article').innerHTML=`<span class="tag">${esc(p.k)}</span><h1>${esc(p.t)}</h1><div class="meta">By Pawan Tripathi · ${esc(p.d)} · ${p.r} min read</div><div class="prose">${body}<div class="sig"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><text x="32" y="41" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-weight="600" fill="currentColor">PT</text></svg>Pawan</div></div>`;
  }
- window.scrollTo(0,0);
+ if(j){setTimeout(()=>{const e=document.getElementById('journeyBlock');if(e)e.scrollIntoView();},60);}else window.scrollTo(0,0);
 };
 addEventListener('hashchange',route);route();
 }
