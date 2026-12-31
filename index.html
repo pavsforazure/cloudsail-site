@@ -49,7 +49,7 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 <a class="mast" href="#home">
 <svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="var(--gold)" stroke-width="1.5"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--gold)" stroke-width=".8"/><text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="600" fill="var(--gold)">PT</text><path d="M32 6l1.6 3h-3.2zM32 58l1.6-3h-3.2z" fill="var(--gold)"/></svg>
 <span class="name">Pawan Tripathi</span></a>
-<nav id="nav"><a href="#home">Home</a><a href="#blog">Blog</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#blog">Blog</a><a href="#lab">Lab</a><a href="/honours/">Honours</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
@@ -165,6 +165,11 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 .mini b{font:600 20px "Cormorant Garamond",serif;color:var(--gold);width:22px}
 @media(max-width:760px){.labt{grid-template-columns:1fr}}
 </style>
+<div class="band alt"><div class="wrap rise" style="text-align:center">
+<p class="tag">Recognition</p><h2>Hall of Honours</h2>
+<p class="sub">Customer Delight Award 2026, and Extra Mile Awards in consecutive quarters of 2024.</p>
+<a class="btn" href="/honours/">Walk the hall</a>
+</div></div>
 <div class="band"><div class="wrap labt rise">
 <div><p class="tag">Architect Lab</p><h2>Solutions, drawn clearly</h2><p style="color:var(--mute);font-size:18px">Reference architectures for the problems I see most often, laid out layer by layer so anyone in the room can follow them.</p><a class="btn" href="#lab" style="margin-top:12px">Enter the Lab</a></div>
 <div class="mini"><div><b>1</b>User experience</div><div><b>2</b>Security</div><div><b>3</b>AI application</div><div><b>4</b>Knowledge and RAG</div><div><b>5</b>Integration</div></div>
@@ -419,6 +424,11 @@ const archs=[
   ['Operations',['Monitoring','Cost tracking'],'Azure Monitor, Microsoft Cost Management']]}
 ];
 const learn=[
+ ['Certified','CAPM®, Certified Associate in Project Management','Project Management Institute'],
+ ['Certified','Design Thinking','NPTEL, IIT Madras'],
+ ['Certified','R Programming','Completed'],
+ ['Certified','Business Analytics with Excel','Simplilearn SkillUp, July 2021','/certs/business-analytics-excel.jpg'],
+ ['Certified','Business Analysis Basics','Simplilearn SkillUp, July 2021','/certs/business-analysis-basics.jpg'],
  ['Learning now','Azure Administrator (AZ-104) path','Preparing'],
  ['Learning now','AI solution architecture','Daily practice'],
  ['Learning now','Executive summary writing, APMP','In progress']
@@ -432,7 +442,7 @@ const drawArch=()=>{
 };
 $('atabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ak=b.dataset.a;drawArch();}});
 drawArch();
-$('learn').innerHTML=learn.map(l=>`<div><span>${esc(l[0])}</span><b>${esc(l[1])}</b><em>${esc(l[2])}</em></div>`).join('');
+$('learn').innerHTML=learn.map(l=>`<div><span>${esc(l[0])}</span><b>${esc(l[1])}</b><em>${esc(l[2])}</em>${l[3]?`<a href="${esc(l[3])}" target="_blank" rel="noopener" style="font-size:14px">View certificate</a>`:''}</div>`).join('');
 $('recs').innerHTML=recs.length?'<h2>Recommendations</h2>'+recs.map(r=>`<div class="quote"><p>“${esc(r[0])}”</p><span>${esc(r[1])}</span></div>`).join(''):'';
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1});
 document.querySelectorAll('.rise').forEach(el=>io.observe(el));
