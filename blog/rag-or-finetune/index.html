@@ -29,7 +29,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;flex-wrap:wrap;padding-block:8px}
 .mast{display:flex;align-items:center;gap:14px;text-decoration:none}.crest{width:50px;height:50px;flex:none}
 .name{font:600 clamp(26px,3.4vw,34px)/1 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
-nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;padding:10px 12px;opacity:.82;border-bottom:1px solid transparent}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;padding:10px 12px;opacity:.82;border-bottom:1px solid transparent}@media(max-width:420px){nav a{padding:10px clamp(6px,2.2vw,10px);font-size:15px}}
 nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:20}
 .post{padding:48px 0 40px}.art{max-width:720px;margin:0 auto}
@@ -57,9 +57,9 @@ footer p{color:var(--mute);font-size:14px;margin:8px 0 0}
 <body>
 <div id="bar"></div>
 <header><div class="wrap"><a class="mast" href="/"><svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#c9a24a" stroke-width="1.5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c9a24a" stroke-width=".8"/><text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="600" fill="#c9a24a">PT</text></svg><span class="name">Pawan Tripathi</span></a>
-<nav><a href="/">Home</a><a class="on" href="/#blog">Blog</a><a href="/#lab">Lab</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></div></header>
+<nav><a href="/">Home</a><a class="on" href="/#blog">Insights</a><a href="/#lab">Lab</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></div></header>
 <main class="post"><div class="wrap"><article class="art">
-<a class="back" href="/#blog">Back to all posts</a>
+<a class="back" href="/#blog">Back to Insights</a>
 <p class="tag">AI</p>
 <h1>RAG or fine tuning? A simple way to decide</h1>
 <div class="meta">By Pawan Tripathi · December 2026 · 4 min read</div>
@@ -79,5 +79,6 @@ c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ht
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "08298412a26140ec83a6fe3aee7f9b10"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/season.js" defer></script>
 </body>
 </html>

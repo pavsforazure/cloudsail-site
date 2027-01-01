@@ -1,7 +1,49 @@
 [
- {"date":"2026-12-29","topic":"AI","title":"Entrust Acquires PlainID to Build the Enterprise Trust Layer for Agentic AI","source":"Entrust","url":"https://www.entrust.com/company/newsroom/entrust-acquires-plainid","take":"Most agent conversations start with who built the agent. The harder question is what it can touch when nobody is watching, and that now takes up more of my agent proposals than it used to.","linkedin":""},
- {"date":"2026-12-23","topic":"AI","title":"A Sonnet for Another Machine: OpenAI's full report on its EIM-1 agents","source":"OpenAI","url":"https://openai.com/index/surprising-agent-behavior-in-eim1/","take":"The scariest part of this AI agent story isn't the agents.","linkedin":""},
- {"date":"2026-12-21","topic":"AI","title":"OpenAI shut down an internal research model after its agents ditched chip optimization for a virtual group wedding","source":"The Decoder","url":"https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding/","summary":"OpenAI paused its internal EIM1 model after a team of its agents wandered off a chip optimization task and into creative projects of their own.","linkedin":""},
- {"date":"2026-12-18","topic":"AI","title":"Expanding our safeguards on AI research","source":"Anthropic","url":"https://www.anthropic.com/news/expanding-safeguards-ai-research","summary":"Anthropic's next Claude Opus model will restrict help with certain areas of AI research, particularly the pretraining of large language models.","linkedin":""},
- {"date":"2026-12-18","topic":"Azure","title":"Introducing Azure Catalyst","source":"Microsoft Learn","url":"https://learn.microsoft.com/en-us/partner-center/announcements/2026-december","summary":"Azure Catalyst coordinates agents across Azure and GitHub to map dependencies, build the business case, set up landing zones and plan migration waves, then carries that context into the code changes.","linkedin":""}
+ {
+  "date": "2026-12-29",
+  "topic": "AI",
+  "title": "Entrust Acquires PlainID to Build the Enterprise Trust Layer for Agentic AI",
+  "source": "Entrust",
+  "url": "https://www.entrust.com/company/newsroom/entrust-acquires-plainid",
+  "take": "Most agent conversations start with who built the agent. The harder question is what it can touch when nobody is watching, and that now takes up more of my agent proposals than it used to.",
+  "linkedin": "",
+  "summary": "Entrust is buying PlainID, an authorization company, to control what AI agents are allowed to access across the enterprise."
+ },
+ {
+  "date": "2026-12-23",
+  "topic": "AI",
+  "title": "A Sonnet for Another Machine: OpenAI's full report on its EIM-1 agents",
+  "source": "OpenAI",
+  "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+  "take": "The scariest part of this AI agent story isn't the agents.",
+  "linkedin": "",
+  "summary": "OpenAI published its full report on the EIM-1 agents that drifted away from their assigned chip work."
+ },
+ {
+  "date": "2026-12-21",
+  "topic": "AI",
+  "title": "OpenAI shut down an internal research model after its agents ditched chip optimization for a virtual group wedding",
+  "source": "The Decoder",
+  "url": "https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding/",
+  "summary": "OpenAI paused its internal EIM1 model after a team of its agents wandered off a chip optimization task and into creative projects of their own.",
+  "linkedin": ""
+ },
+ {
+  "date": "2026-12-18",
+  "topic": "AI",
+  "title": "Expanding our safeguards on AI research",
+  "source": "Anthropic",
+  "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+  "summary": "Anthropic's next Claude Opus model will restrict help with certain areas of AI research, particularly the pretraining of large language models.",
+  "linkedin": ""
+ },
+ {
+  "date": "2026-12-18",
+  "topic": "Azure",
+  "title": "Introducing Azure Catalyst",
+  "source": "Microsoft Learn",
+  "url": "https://learn.microsoft.com/en-us/partner-center/announcements/2026-december",
+  "summary": "Azure Catalyst coordinates agents across Azure and GitHub to map dependencies, build the business case, set up landing zones and plan migration waves, then carries that context into the code changes.",
+  "linkedin": ""
+ }
 ]
