@@ -131,6 +131,23 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 </div></div>
 
 <style>
+.sigs{display:grid;gap:16px}
+.sg{position:relative;padding:18px 20px 18px 22px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold)}
+.sg .top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px;color:var(--mute)}
+.sg .top b{font:500 italic 17px "Cormorant Garamond",serif;color:var(--gold)}
+.sg h3{font-size:23px;margin:6px 0 6px}
+.sg h3 a{color:var(--ink);text-decoration:none}.sg h3 a:hover{color:var(--gold)}
+.sg p{margin:0;color:var(--mute);font-size:16px}
+.sg p em{font-style:normal;color:var(--gold2);font-weight:500}
+.sg .lk{display:inline-block;margin-top:8px;font-size:14px}
+</style>
+<div class="band alt" id="sigBand" hidden><div class="wrap rise">
+<h2>Signals</h2>
+<p class="sub">Cloud and AI news, and why it matters.</p>
+<div class="sigs" id="sigHome"></div>
+<p class="center" style="margin-top:18px"><a href="#signals">All signals</a></p>
+</div></div>
+<style>
 .feat{max-width:760px;margin:0 auto}
 .feat h2{text-align:left;font-size:clamp(32px,4vw,42px)}
 .feat p{font-size:18px}
@@ -203,6 +220,13 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 <p class="lead">Short, practical posts on Azure, AI and the decisions behind them.</p>
 <div class="chips" id="chips"></div>
 <div class="cards" id="all"></div>
+<div id="signalsBlock" style="scroll-margin-top:150px;margin-top:56px">
+<p class="kick">Signals</p>
+<h2 style="font-size:clamp(32px,4.4vw,44px)">Cloud and AI news, and why it matters</h2>
+<p class="lead">The stories I share on LinkedIn, each with a short take from a presales seat.</p>
+<div class="sigs" id="sigAll"></div>
+</div>
+
 
 </div>
 </section>
@@ -491,14 +515,23 @@ const voyage=[
 ];
 const starSvg='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.5 6.8L12 17l-5.5 3.5L8 13.7 3 9.3l6.4-.7z" fill="currentColor"/></svg>';
 $('voy').innerHTML=voyage.map(v=>`<div class="stop rise${v.now?' now':''}">${starSvg}<div class="card2"><span class="yr2">${esc(v.y)}</span><h3>${esc(v.t)}</h3><p class="role">${esc(v.r)}</p><ul>${v.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
+
+const fmtD=d=>{try{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d}};
+const sigCard=g=>`<article class="sg"><div class="top"><b>${esc(g.topic||'')}</b><span>${esc(g.source)} · ${esc(fmtD(g.date))}</span></div><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a></h3><p><em>${g.take?'My take':'In brief'}:</em> ${esc(g.take||g.summary||'')}</p>${g.linkedin?`<a class="lk" href="${esc(g.linkedin)}" target="_blank" rel="noopener">Discuss on LinkedIn</a>`:''}</article>`;
+fetch('signals.json').then(r=>r.ok?r.json():[]).then(list=>{
+ list=(Array.isArray(list)?list:[]).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ if(!list.length)return;
+ $('sigHome').innerHTML=list.slice(0,3).map(sigCard).join('');$('sigBand').hidden=false;
+ $('sigAll').innerHTML=list.map(sigCard).join('');
+}).catch(()=>{});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1});
 document.querySelectorAll('.rise').forEach(el=>io.observe(el));
 const views=['home','blog','lab','about','contact'];
 const route=()=>{
  const h=location.hash.slice(1)||'home';
  const p=posts.find(x=>x.id===h);
- const j=h==='journey';
- const v=p?'post':(j?'about':(views.includes(h)?h:'home'));
+ const j=h==='journey',sg=h==='signals';
+ const v=p?'post':(j?'about':(sg?'blog':(views.includes(h)?h:'home')));
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(p?'blog':v)));
  if(p){location.replace('/blog/'+p.id+'/');return;}
@@ -506,7 +539,7 @@ const route=()=>{
   const body=p.b.map((x,i)=>x.startsWith('## ')?`<h2>${esc(x.slice(3))}</h2>`:`<p${i?'':' class="first"'}>${esc(x)}</p>`).join('');
   $('article').innerHTML=`<span class="tag">${esc(p.k)}</span><h1>${esc(p.t)}</h1><div class="meta">By Pawan Tripathi · ${esc(p.d)} · ${p.r} min read</div><div class="prose">${body}<div class="sig"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><text x="32" y="41" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-weight="600" fill="currentColor">PT</text></svg>Pawan</div></div>`;
  }
- if(j){setTimeout(()=>{const e=document.getElementById('journeyBlock');if(e)e.scrollIntoView();},60);}else window.scrollTo(0,0);
+ if(j||sg){setTimeout(()=>{const e=document.getElementById(j?'journeyBlock':'signalsBlock');if(e)e.scrollIntoView();},80);}else window.scrollTo(0,0);
 };
 addEventListener('hashchange',route);route();
 }
