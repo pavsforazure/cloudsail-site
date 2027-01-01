@@ -190,7 +190,7 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 <a class="btn" href="/honours/">Walk the hall</a>
 </div></div>
 <div class="band"><div class="wrap labt rise">
-<div><p class="tag">Architect Lab</p><h2>Solutions, drawn clearly</h2><p style="color:var(--mute);font-size:18px">Reference architectures for the problems I see most often, laid out layer by layer so anyone in the room can follow them.</p><a class="btn" href="#lab" style="margin-top:12px">Enter the Lab</a></div>
+<div><p class="tag">Architect Lab</p><h2>Solutions, drawn clearly</h2><p style="color:var(--mute);font-size:18px">Reference architectures for the problems I see most often, laid out layer by layer so anyone in the room can follow them.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="#lab">Enter the Lab</a><a class="btn alt" href="#garage">Try the AI cost tools</a></div></div>
 <div class="mini"><div><b>1</b>User experience</div><div><b>2</b>Security</div><div><b>3</b>AI application</div><div><b>4</b>Knowledge and RAG</div><div><b>5</b>Integration</div></div>
 </div></div>
 <style>
@@ -254,11 +254,29 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--gold);color:var(--gold)}
 .flow{text-align:center;color:var(--gold);font-size:14px;margin:-6px 0}
 </style>
 <div class="wrap page">
-<p class="kick">Architect Lab</p>
+<p class="kick">Architect Lab and Garage</p>
 <h1>Reference architectures</h1>
 <p class="lead">Generic patterns for common cloud and AI problems, drawn layer by layer. Not tied to any client.</p>
 <div class="tabs" id="atabs"></div>
 <div class="arch" id="arch"></div>
+<style>
+.gar{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.gar a{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.gar a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.gar .ico{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold)}
+.gar h3{font-size:27px;margin:0}
+.gar p{margin:0;color:var(--mute);font-size:16px}
+.gar span.go{margin-top:auto;color:var(--gold);font-size:15px}
+</style>
+<div id="garage" style="scroll-margin-top:150px;margin-top:64px">
+<p class="kick">The Garage</p>
+<h2 style="font-size:clamp(32px,4.4vw,44px)">Things I built to explain AI cost</h2>
+<p class="lead">Small interactive tools I use when a client asks what AI will really cost. Try them with your own numbers.</p>
+<div class="gar">
+<a href="/garage/ai-token-cost-simulator/"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4M16 15v3"/></svg></div><h3>From a sentence to a bill</h3><p>Type a chatbot question and watch it become tokens, a full prompt and a monthly bill. Then pull the levers that cut cost.</p><span class="go">Open the simulator</span></a>
+<a href="/garage/inside-an-ai-answer/"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6M11 8v6"/></svg></div><h3>Inside an AI answer</h3><p>One insurance question answered three ways: a plain model, RAG and an agent. A live meter shows what each one really costs.</p><span class="go">Step inside</span></a>
+</div>
+</div>
 </div>
 </section>
 
@@ -535,8 +553,8 @@ const views=['home','blog','lab','about','contact'];
 const route=()=>{
  const h=location.hash.slice(1)||'home';
  const p=posts.find(x=>x.id===h);
- const j=h==='journey',sg=h==='signals';
- const v=p?'post':(j?'about':(sg?'blog':(views.includes(h)?h:'home')));
+ const j=h==='journey',sg=h==='signals',gg=h==='garage';
+ const v=p?'post':(j?'about':(sg?'blog':(gg?'lab':(views.includes(h)?h:'home'))));
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(p?'blog':v)));
  if(p){location.replace('/blog/'+p.id+'/');return;}
@@ -544,7 +562,7 @@ const route=()=>{
   const body=p.b.map((x,i)=>x.startsWith('## ')?`<h2>${esc(x.slice(3))}</h2>`:`<p${i?'':' class="first"'}>${esc(x)}</p>`).join('');
   $('article').innerHTML=`<span class="tag">${esc(p.k)}</span><h1>${esc(p.t)}</h1><div class="meta">By Pawan Tripathi · ${esc(p.d)} · ${p.r} min read</div><div class="prose">${body}<div class="sig"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><text x="32" y="41" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-weight="600" fill="currentColor">PT</text></svg>Pawan</div></div>`;
  }
- if(j||sg){setTimeout(()=>{const e=document.getElementById(j?'journeyBlock':'signalsBlock');if(e)e.scrollIntoView();},80);}else window.scrollTo(0,0);
+ if(j||sg||gg){setTimeout(()=>{const e=document.getElementById(j?'journeyBlock':(sg?'signalsBlock':'garage'));if(e)e.scrollIntoView();},80);}else window.scrollTo(0,0);
 };
 addEventListener('hashchange',route);route();
 }

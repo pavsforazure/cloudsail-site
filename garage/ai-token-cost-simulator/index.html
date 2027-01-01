@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/theme.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI token cost simulator | Pawan Tripathi</title>
+<meta name="description" content="Type a question your chatbot would get and watch it become tokens, a full prompt and a monthly bill. Pull the levers that cut AI cost.">
+<link rel="canonical" href="https://pawantripathi.com/garage/ai-token-cost-simulator/">
+<meta property="og:type" content="website"><meta property="og:title" content="From a sentence to a bill: AI token cost simulator"><meta property="og:description" content="See how one chatbot question becomes tokens and then a monthly bill, and which levers cut the cost."><meta property="og:url" content="https://pawantripathi.com/garage/ai-token-cost-simulator/"><meta property="og:image" content="https://pawantripathi.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1430;--bg2:#111d42;--card:#0f1a3c;--ink:#f3ead8;--mute:#bdb5a2;--gold:#c9a24a;--gold2:#e9d7a0;--line:rgba(201,162,74,.38);--good:#7fd8a6;--serif:"Cormorant Garamond",Georgia,serif;
+--s1:#c9a24a;--s2:#6f8fe0;--s3:#46cfb3;
+--c0:rgba(201,162,74,.28);--c1:rgba(111,143,224,.3);--c2:rgba(70,207,179,.24);--c3:rgba(233,215,160,.2);--c4:rgba(190,120,200,.24)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.site{position:relative;border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;flex-wrap:wrap}
+.mast{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:600 26px/1 var(--serif)}
+.back{min-height:44px;display:flex;align-items:center}
+.top{padding:30px 20px 18px}
+.kick{font:italic 500 22px var(--serif);color:var(--gold);margin:0 0 4px}
+.top h1{font-size:clamp(36px,5vw,52px);margin-bottom:.3em}
+.top p{color:var(--mute);max-width:42em;margin:0;font-size:18px}
+.grid{display:grid;gap:18px;padding-bottom:40px}
+@media(min-width:900px){.grid{grid-template-columns:380px minmax(0,1fr);align-items:start}.left{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--line);padding:18px}
+.left h3{font-size:26px;color:var(--gold2)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+textarea,select,input[type=number],input[type=text]{width:100%;font:16px Jost,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:500;color:var(--gold2);min-height:32px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;margin-bottom:16px}
+.badge{width:36px;height:36px;background:var(--gold);color:var(--bg);display:grid;place-items:center;font:600 22px var(--serif)}
+.step h2{font-size:clamp(24px,3vw,30px);margin-bottom:4px}
+.why{color:var(--mute);margin:2px 0 12px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;font-family:Consolas,Menlo,monospace;font-size:14px;white-space:pre}
+.chip{padding:2px 5px;border:1px solid var(--line)}
+.c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}.c4{background:var(--c4)}
+.big{font:600 clamp(30px,4vw,40px)/1.1 var(--serif);color:var(--gold2);font-variant-numeric:lining-nums}
+.formula{background:var(--bg);border:1px dashed var(--line);padding:9px 12px;margin:8px 0;font-family:Consolas,Menlo,monospace;font-size:13px;overflow-x:auto;white-space:nowrap}
+.bar{display:flex;height:36px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.bar div{display:grid;place-items:center;font-size:12px;color:#0b1430;font-weight:500;min-width:2px;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;margin-right:6px}
+.note{font-size:14px;color:var(--mute)}
+.lev{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);margin:0;color:var(--ink);font-size:16px}
+.lev input{margin-top:6px;width:20px;height:20px;flex:none;accent-color:var(--gold)}
+.lev b{display:block;font-weight:500;color:var(--gold2)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cmp div{border:1px solid var(--line);padding:12px;background:var(--bg2)}
+.cmp b{font:600 26px var(--serif)}
+.good{color:var(--good)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td{padding:6px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.more{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:56px}
+.more a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--gold);text-decoration:none}
+@media(max-width:480px){.row3{grid-template-columns:1fr 1fr}.step{grid-template-columns:1fr}.badge{width:32px;height:32px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="mast" href="/"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#c9a24a" stroke-width="1.5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c9a24a" stroke-width=".8"/><text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="600" fill="#c9a24a">PT</text></svg>Pawan Tripathi</a><a class="back" href="/#garage">Back to the Garage</a></div></header>
+<div class="wrap top">
+<p class="kick">The Garage</p>
+<h1>From a sentence to a bill</h1>
+<p>Type a question a user would ask your chatbot. Follow it step by step as it becomes tokens, grows into a full prompt, and turns into rupees and dollars at scale. Change any setting and every step updates.</p>
+<p class="note" style="margin-top:10px">Token prices here are samples, for illustration only.</p>
+</div>
+<div class="wrap">
+<div class="grid">
+<div class="left card">
+<h3>Your chatbot</h3>
+<label for="scen">Scenario</label>
+<select id="scen"><option value="hr">HR policy helpdesk</option><option value="it">IT service desk</option><option value="cs">Customer support</option></select>
+<label for="q">What does the user type?</label>
+<textarea id="q"></textarea>
+<div class="row"><div><label for="ans">Answer length</label><select id="ans"><option value="80">Short (80 tokens)</option><option value="220" selected>Medium (220)</option><option value="500">Long (500)</option></select></div>
+<div><label for="model">Model class</label><select id="model"><option value="big">Large model</option><option value="small">Small model</option></select></div></div>
+<details open><summary>Scale</summary>
+<div class="row3"><div><label for="users">Users</label><input type="number" id="users" value="2000" min="1"></div>
+<div><label for="perDay">Chats per user per day</label><input type="number" id="perDay" value="0.5" min="0" step="0.1"></div>
+<div><label for="turns">Turns per chat</label><input type="number" id="turns" value="4" min="1" max="30"></div></div>
+<label for="days">Working days per month</label><input type="number" id="days" value="22" min="1" max="31">
+</details>
+<details><summary>Prompt ingredients</summary>
+<div class="row"><div><label for="sysT">System prompt tokens</label><input type="number" id="sysT" min="0"></div>
+<div><label for="chunks">Knowledge chunks retrieved</label><input type="number" id="chunks" min="0"></div></div>
+<label for="chunkT">Tokens per chunk</label><input type="number" id="chunkT" min="0">
+</details>
+<details><summary>Prices per 1 million tokens (editable)</summary>
+<div class="row3"><div><label for="pIn">Input $</label><input type="number" id="pIn" step="0.01"></div>
+<div><label for="pOut">Output $</label><input type="number" id="pOut" step="0.01"></div>
+<div><label for="pCache">Cached input $</label><input type="number" id="pCache" step="0.01"></div></div>
+<p class="note">These are sample prices. Replace them with the current rates for your model and region.</p>
+</details>
+<label for="fx">Show local currency (1 USD equals)</label>
+<div class="row"><input type="number" id="fx" value="85" min="0" step="0.5"><input type="text" id="cur" value="INR" maxlength="4" aria-label="Currency code"></div>
+</div>
+<div class="right" id="out"></div>
+</div>
+<div class="more"><a href="/garage/inside-an-ai-answer/">See inside an AI answer</a><a href="/#garage">Back to the Garage</a></div>
+</div>
+<script>
+const SC={hr:{q:"How many days of paid leave do I get, and can I carry unused days into next year?",sys:600,ch:4,ct:350},
+it:{q:"My VPN keeps disconnecting every few minutes when I work from home. How do I fix it?",sys:500,ch:3,ct:300},
+cs:{q:"I was charged twice for my last order. Can you refund the extra payment and tell me how long it will take?",sys:800,ch:5,ct:400}};
+const MD={big:{i:2.5,o:10,c:1.25},small:{i:0.15,o:0.6,c:0.075}};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+const nf=n=>Math.round(n).toLocaleString();
+function tokenize(t){
+ const parts=t.match(/\s*[A-Za-z]+|\s*\d+|\s*[^\sA-Za-z\d]|\s+/g)||[],out=[];
+ for(const p of parts){const w=p.trim();
+  if(w.length>6&&/^[A-Za-z]+$/.test(w)){const n=Math.ceil(w.length/5),sz=Math.ceil(w.length/n);let s=p.length-w.length,first=true;
+   for(let i=0;i<w.length;i+=sz){out.push((first?p.slice(0,s):"")+w.slice(i,i+sz));first=false}}
+  else out.push(p)}
+ return out}
+function calc(o){let inT=0,outT=0,ci=0,co=0;
+ for(let t=1;t<=o.T;t++){const fixed=o.sys+o.ch*o.ct,rest=(t-1)*(o.q+o.a)+o.q;
+  inT+=fixed+rest;outT+=o.a;
+  ci+=((o.cache&&t>1?fixed*o.pc:fixed*o.pi)+rest*o.pi)/1e6;co+=o.a*o.po/1e6}
+ return{inT,outT,ci,co,cost:ci+co}}
+function usd(n){return n<0.01?"$"+n.toFixed(5):n<1?"$"+n.toFixed(4):"$"+n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function loc(n){const f=num("fx"),c=$("cur").value||"";return f?c+" "+(n*f<1?(n*f).toFixed(4):(n*f).toLocaleString(undefined,{maximumFractionDigits:0})):""}
+function loadScen(){const s=SC[$("scen").value];$("q").value=s.q;$("sysT").value=s.sys;$("chunks").value=s.ch;$("chunkT").value=s.ct;render()}
+function loadModel(){const m=MD[$("model").value];$("pIn").value=m.i;$("pOut").value=m.o;$("pCache").value=m.c;render()}
+const lev={sys:true,rag:true,cache:true,model:false};
+function render(){
+ const text=$("q").value,tk=tokenize(text),q=tk.length;
+ const base={sys:num("sysT"),ch:num("chunks"),ct:num("chunkT"),q,a:num("ans"),T:Math.max(1,num("turns")),pi:num("pIn"),po:num("pOut"),pc:num("pCache"),cache:false};
+ const fixed=base.sys+base.ch*base.ct,total1=fixed+q;
+ const chips=tk.slice(0,160).map((t,i)=>`<span class="chip c${i%5}">${esc(t)}</span>`).join("")+(tk.length>160?`<span class="note">&nbsp;and ${tk.length-160} more</span>`:"");
+ const one=calc({...base,T:1}),conv=calc(base);
+ const convos=num("users")*num("perDay")*num("days"),month=conv.cost*convos;
+ const segs=[["System prompt",base.sys,"--s1"],["Knowledge chunks",base.ch*base.ct,"--s2"],["User question",q,"--s3"]];
+ const bar=segs.map(s=>`<div style="width:${total1?s[1]/total1*100:0}%;background:var(${s[2]})">${s[1]/total1>.09?nf(s[1]):""}</div>`).join("");
+ const legend=segs.map(s=>`<span><i class="dot" style="background:var(${s[2]})"></i>${s[0]}: ${nf(s[1])}</span>`).join("");
+ let o={...base};
+ if(lev.sys)o.sys=Math.round(o.sys*.5);
+ if(lev.rag)o.ch=Math.max(1,Math.round(o.ch/2));
+ if(lev.cache)o.cache=true;
+ if(lev.model){o.pi=MD.small.i;o.po=MD.small.o;o.pc=MD.small.c}
+ const opt=calc(o),monthO=opt.cost*convos,save=month-monthO;
+ $("out").innerHTML=`
+<div class="step card"><div class="badge">1</div><div><h2>Your text is cut into tokens</h2>
+<p class="why">A model does not read words. It reads small pieces called tokens. Short common words are one token, long words split into several. Each colored block below is one token.</p>
+<div class="chips">${chips||'<span class="note">Type something on the left.</span>'}</div>
+<p><span class="big">${nf(q)}</span> tokens from ${nf(text.length)} characters</p>
+<p class="note">Estimate only. Real tokenizers differ slightly, but about 4 characters per token in English is a good rule.</p></div></div>
+
+<div class="step card"><div class="badge">2</div><div><h2>The full prompt is assembled</h2>
+<p class="why">The model never sees just the question. Every call also carries the instructions that define your bot and the company documents it found for this question. You pay for all of it, every time.</p>
+<div class="bar">${bar}</div><div class="legend">${legend}</div>
+<div class="formula">${nf(base.sys)} system + ${nf(base.ch)} x ${nf(base.ct)} chunks + ${nf(q)} question = ${nf(total1)} input tokens</div>
+<p class="note">Your question is only ${total1?(q/total1*100).toFixed(0):0}% of what is sent.</p></div></div>
+
+<div class="step card"><div class="badge">3</div><div><h2>Input is priced</h2>
+<p class="why">Reading the prompt costs a price per million input tokens.</p>
+<div class="formula">${nf(total1)} / 1,000,000 x $${base.pi} = ${usd(total1*base.pi/1e6)}</div>
+<span class="big">${usd(one.ci)}</span></div></div>
+
+<div class="step card"><div class="badge">4</div><div><h2>The answer is priced higher</h2>
+<p class="why">Writing the reply is the expensive part. Output tokens usually cost three to five times more than input tokens, so long answers add up quickly.</p>
+<div class="formula">${nf(base.a)} / 1,000,000 x $${base.po} = ${usd(one.co)}</div>
+<span class="big">${usd(one.co)}</span>
+<p>One question and answer: <b>${usd(one.cost)}</b> (${loc(one.cost)})</p></div></div>
+
+<div class="step card"><div class="badge">5</div><div><h2>A conversation costs more than one turn</h2>
+<p class="why">Each follow up resends the whole earlier chat, so later turns carry more tokens. Cost grows faster than the number of turns.</p>
+<table class="tbl"><tr><td>Turns in the chat</td><td>${base.T}</td></tr>
+<tr><td>Total input tokens</td><td>${nf(conv.inT)}</td></tr><tr><td>Total output tokens</td><td>${nf(conv.outT)}</td></tr>
+<tr><td>Input cost</td><td>${usd(conv.ci)}</td></tr><tr><td>Output cost</td><td>${usd(conv.co)}</td></tr></table>
+<p>One conversation: <span class="big">${usd(conv.cost)}</span> <span class="note">${loc(conv.cost)}</span></p></div></div>
+
+<div class="step card"><div class="badge">6</div><div><h2>Scale it to the organization</h2>
+<p class="why">Multiply by how many conversations your people actually have.</p>
+<div class="formula">${nf(num("users"))} users x ${num("perDay")} chats x ${num("days")} days = ${nf(convos)} chats a month</div>
+<div class="formula">${nf(convos)} chats x ${usd(conv.cost)} = ${usd(month)}</div>
+<span class="big">${usd(month)}</span> <span class="note">per month, ${loc(month)}. Yearly: ${usd(month*12)}</span></div></div>
+
+<div class="step card"><div class="badge">7</div><div><h2>Pull the levers to cut cost</h2>
+<p class="why">Tick an option and watch the monthly bill respond. These are the common ways teams control AI spend.</p>
+<label class="lev"><input type="checkbox" data-l="sys" ${lev.sys?"checked":""}><span><b>Shorter system prompt</b>Trim instructions to half the tokens.</span></label>
+<label class="lev"><input type="checkbox" data-l="rag" ${lev.rag?"checked":""}><span><b>Retrieve fewer chunks</b>Send only the best half of the documents found.</span></label>
+<label class="lev"><input type="checkbox" data-l="cache" ${lev.cache?"checked":""}><span><b>Prompt caching</b>The repeated system prompt and chunks are billed at the cached price after turn one.</span></label>
+<label class="lev"><input type="checkbox" data-l="model" ${lev.model?"checked":""}><span><b>Use a small model</b>Route simple questions to a cheaper model.</span></label>
+<div class="cmp"><div><span class="note">Before</span><br><b>${usd(month)}</b> a month</div><div><span class="note">After</span><br><b class="good">${usd(monthO)}</b> a month</div></div>
+<p>You save <b class="good">${usd(save)}</b> a month (${month?(save/month*100).toFixed(0):0}%), about ${usd(save*12)} a year.</p>
+<p class="note">Quality matters too. Test answers after each change, because cheaper is only better if the bot stays accurate.</p></div></div>`;
+ document.querySelectorAll("[data-l]").forEach(c=>c.onchange=()=>{lev[c.dataset.l]=c.checked;render()});
+}
+["q","ans","users","perDay","turns","days","sysT","chunks","chunkT","pIn","pOut","pCache","fx","cur"].forEach(i=>$(i).addEventListener("input",render));
+$("scen").onchange=loadScen;$("model").onchange=loadModel;
+loadModel();loadScen();
+</script>
+<script src="/season.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "08298412a26140ec83a6fe3aee7f9b10"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
