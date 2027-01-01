@@ -1,0 +1,92 @@
+[
+ {
+  "id": "ai-pilots-stall",
+  "t": "Why most AI pilots never reach production",
+  "k": "AI",
+  "d": "December 2026",
+  "r": 4,
+  "x": "The model is rarely the problem. Data, ownership, success measures and cost usually are.",
+  "b": [
+   "Almost every organisation I speak to has run an AI pilot. Far fewer have one running in production. When I look at why, the model is almost never the reason. The gap is in four places, and all of them can be fixed before the pilot even starts.",
+   "## 1. The data was never production data",
+   "A pilot can run on a hand picked folder of documents that someone cleaned the week before the demo. Production needs data that is current, permitted and trusted every single day, without a person tidying it up. If nobody has asked where the data will come from in month six, the pilot is a prototype, not a plan.",
+   "## 2. Nobody owns the outcome",
+   "Pilots are usually owned by an enthusiastic innovation team. Production needs two owners: a business owner who answers for the result, and an operations team who answers for the system when it breaks at 2 am. Without both, a successful pilot simply has nowhere to go.",
+   "## 3. Success was never defined",
+   "\"It looks impressive\" is not a success measure. \"It cuts first response time from four hours to one\" is. When the measure is agreed up front, the go or no go decision at the end of the pilot becomes easy. When it is not, the pilot drifts.",
+   "## 4. The cost was a surprise",
+   "A pilot with twenty friendly users costs very little. The same solution with five thousand users, longer documents and more questions per day can cost many times more. Usage based pricing rewards teams who estimate early, and punishes teams who discover it in the first invoice.",
+   "## A simple test before your next pilot",
+   "Write down four things on one page: the data it will use in production, the person who owns the result, the number that proves it worked, and a rough monthly cost at full scale. If you cannot fill in all four, you have found your real first task. It is far cheaper to answer these questions in week one than in month six."
+  ]
+ },
+ {
+  "id": "landing-zone-plain",
+  "t": "An Azure landing zone, explained in plain words",
+  "k": "Azure",
+  "d": "December 2026",
+  "r": 4,
+  "x": "Before you move a single workload, you need the foundations. Here is what that means, without the jargon.",
+  "b": [
+   "Imagine your company is moving into a new office building. Before anyone carries in a desk, someone has to sort out the wiring, the security desk, the fire rules and the floor plan. Nobody notices these things when they work. Everybody notices when they do not.",
+   "An Azure landing zone is exactly that, for the cloud. It is the set of foundations you put in place before you move your applications in.",
+   "## The building blocks",
+   "Structure. Azure lets you organise your environment with management groups and subscriptions, much like floors and departments in a building. A common pattern keeps production separate from development and testing, so an experiment can never touch a live system.",
+   "Identity. Microsoft Entra ID decides who can get in and what they can do. The rule of thumb is least privilege: people get only the access their role needs, and nothing more.",
+   "Network. Many organisations use a hub and spoke design. The hub holds shared services such as the firewall and the connection back to the office or data centre. Each application lives in its own spoke, connected to the hub but kept apart from the others.",
+   "Guardrails. Azure Policy enforces rules automatically. For example, resources can only be created in approved regions, or every resource must carry a cost centre tag. Rules that enforce themselves are far more reliable than rules in a document.",
+   "Security and monitoring. Services such as Microsoft Defender for Cloud and Azure Monitor watch the environment and bring logs and alerts into one place, so problems are spotted early.",
+   "Cost control. Budgets, alerts and tags make it clear who is spending what, before the bill arrives.",
+   "## You do not start from scratch",
+   "Microsoft publishes landing zone guidance as part of its Cloud Adoption Framework, with reference designs you can adopt and adapt. Most organisations start with a small, sensible version and grow it as more workloads arrive.",
+   "## Why a business leader should care",
+   "A good landing zone makes every future migration faster, audits easier and surprises rarer. In presales, when a client says \"we just want to move three applications\", my first question is simple: where will they land? The answer tells me how ready they really are."
+  ]
+ },
+ {
+  "id": "first-ten-minutes",
+  "t": "The first ten minutes of a discovery call",
+  "k": "Presales",
+  "d": "December 2026",
+  "r": 3,
+  "x": "What I listen for at the start of every customer conversation, and why it shapes everything after.",
+  "b": [
+   "The first ten minutes of a discovery call decide most of what follows. It is tempting to use them to introduce your company and your capabilities. I have learned to do almost the opposite: talk less, and listen for five specific things.",
+   "## 1. Why now?",
+   "Something triggered this conversation. A new leader, a failed audit, a contract ending, a competitor moving faster. The trigger tells you the real urgency, and urgency shapes everything from scope to timeline.",
+   "## 2. What does success look like, in their words?",
+   "Not my words, theirs. If they say \"fewer complaints from the branches\", that is the phrase I want to see again in the proposal, not \"improved operational efficiency\".",
+   "## 3. Who else is involved?",
+   "The person on the call is rarely the only decision maker. I listen for names, teams and approvals: finance, security, the board. Each of them will judge the solution against a different question.",
+   "## 4. What have they already tried?",
+   "Most problems are not new. Knowing what failed before, and why, saves me from proposing the same thing with a fresh logo on it.",
+   "## 5. What are the limits?",
+   "Time, budget, skills, existing contracts, regulations. Constraints are not obstacles to the solution. They are the shape of it.",
+   "## The question I use most",
+   "\"If we were sitting here a year from now and this had gone really well, what would be different?\" It moves the conversation from features to outcomes, and people usually answer it more honestly than any direct question about requirements.",
+   "At the end of the call, I play back what I heard in their own words. If they say \"yes, exactly\", the hard part of the proposal is already done."
+  ]
+ },
+ {
+  "id": "rag-or-finetune",
+  "t": "RAG or fine tuning? A simple way to decide",
+  "k": "AI",
+  "d": "December 2026",
+  "r": 4,
+  "x": "Two common ways to make a model useful for your business. One question usually settles which to use.",
+  "b": [
+   "When an organisation wants an AI model to work with its own information, two options come up almost every time: retrieval augmented generation, usually called RAG, and fine tuning. They are often discussed as rivals. In practice they solve different problems.",
+   "## What RAG does",
+   "With RAG, the model looks things up before it answers. When someone asks a question, the system searches your documents, picks the most relevant passages and hands them to the model along with the question. The model then answers using that material, and can point to where the answer came from.",
+   "RAG is a good fit when your information changes often, when people need to see the source, and when different users should only see the documents they are allowed to see. Updating it is as simple as updating the documents.",
+   "## What fine tuning does",
+   "Fine tuning trains a model further on your own examples, so it changes how it behaves. It is useful for a consistent tone or format, for a narrow specialised task, or for getting reliable results with shorter prompts.",
+   "What fine tuning is not good at is keeping facts up to date. Knowledge learned during training does not change when your policies do, and it cannot show its sources.",
+   "## The one question",
+   "Ask this: is the problem what the model knows, or how the model behaves? If the model is missing your knowledge, start with RAG. If it knows enough but responds in the wrong way, try better prompts first, then consider fine tuning.",
+   "## What I usually recommend",
+   "Start with good prompts. Add RAG when the model needs your knowledge. Consider fine tuning only when there is a clear behaviour gap that prompts cannot close. Some mature solutions use both, but very few need fine tuning on day one.",
+   "On Azure, a common pattern pairs Azure AI Search as the retrieval layer with a model deployed in Microsoft Foundry, which also offers fine tuning for supported models. The architecture is simple to explain, quick to start and easy to grow."
+  ]
+ }
+]

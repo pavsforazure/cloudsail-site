@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/theme.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside an AI answer | Pawan Tripathi</title>
+<meta name="description" content="Follow one insurance question through a plain model, RAG and an agent, step by step, with a live token and cost meter. Then scale the cost to a month of users.">
+<link rel="canonical" href="https://pawantripathi.com/garage/inside-an-ai-answer/">
+<meta property="og:type" content="website"><meta property="og:title" content="Inside an AI answer"><meta property="og:description" content="One question, three ways to answer it: plain model, RAG and agent, with a live token and cost meter."><meta property="og:url" content="https://pawantripathi.com/garage/inside-an-ai-answer/"><meta property="og:image" content="https://pawantripathi.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1430;--bg2:#111d42;--card:#0f1a3c;--ink:#f3ead8;--mute:#bdb5a2;--gold:#c9a24a;--gold2:#e9d7a0;--dim:#4d5f9c;--line:rgba(201,162,74,.38);--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0 0 .35em}
+p{margin:0 0 1em}a{color:var(--gold)}
+button,input{font:500 16px Jost,system-ui,sans-serif;color:var(--ink)}
+button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;cursor:pointer}
+button.on,button.main{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.note{font-size:14px;color:var(--mute)}.kick{font:italic 500 22px var(--serif);color:var(--gold);margin:0 0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;flex-wrap:wrap}
+.mast{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:600 26px/1 var(--serif)}
+header .back{min-height:44px;display:flex;align-items:center}
+.top{padding-top:30px;padding-bottom:22px}
+.top h1{font-size:clamp(36px,5vw,52px)}
+.top p.l{color:var(--mute);max-width:40em;margin:0 0 18px;font-size:18px}
+.q{display:block;font:500 clamp(23px,3vw,29px)/1.25 var(--serif);color:var(--gold2)}
+</style>
+<header><div class="wrap"><a class="mast" href="/"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#c9a24a" stroke-width="1.5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c9a24a" stroke-width=".8"/><text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="600" fill="#c9a24a">PT</text></svg>Pawan Tripathi</a><a class="back" href="/#garage">Back to the Garage</a></div></header>
+<main>
+<div class="wrap top">
+<p class="kick">The Garage</p>
+<h1>See what happens when you ask AI</h1>
+<p class="l">One question, three ways to answer it. Step through each one and watch the meter.</p>
+<span class="q">“Is my water damage claim covered?”</span>
+<p class="note" style="margin:12px 0 0">Recorded sample with sample token prices, for illustration only.</p>
+</div>
+
+<style>
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.modes button{padding:8px 6px;line-height:1.25}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.bench{grid-column:1;grid-row:1;border:1px solid var(--line);background:var(--card);padding:22px;min-height:560px}
+.meter{grid-column:2;grid-row:1;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;background:var(--bg2);padding:20px;margin:6px;position:sticky;top:16px}
+.meter h2{font-size:25px;margin:0 0 10px}
+.meter div.r{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:10px 0;gap:8px}
+.meter b{font:600 30px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--gold2)}
+.meter .r.c b{font-size:42px;color:var(--gold)}
+.meter .note{margin:6px 0 0}
+.ctl{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.rail{display:flex;gap:5px;margin-bottom:20px}
+.rail i{flex:1;height:4px;background:var(--dim);opacity:.55}.rail i.d{background:var(--gold);opacity:1}
+#stage h3{font-size:clamp(28px,3.6vw,36px)}
+#stage>p{max-width:38em}
+.toks{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+.toks span{padding:9px 13px;font-size:21px;border:1px solid var(--line);background:var(--bg2);animation:pop .4s both}
+.toks span:nth-child(odd){background:var(--gold);color:var(--bg)}
+.toks small{display:block;font-size:13px;opacity:.85}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:0 0 12px;font-size:16px}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--gold2)}
+.bar u{grid-column:1/-1;height:12px;background:rgba(77,95,156,.22);text-decoration:none}
+.bar u s{display:block;height:100%;background:var(--dim);animation:grow .6s both;transform-origin:left}
+.bar.new u s{background:var(--gold)}
+@keyframes grow{from{transform:scaleX(0)}}
+.key{font-size:14px;color:var(--mute);margin:0 0 12px}
+.key i{display:inline-block;width:12px;height:12px;background:var(--gold);margin:0 6px 0 0}.key i+span+i,.key .o{background:var(--dim);margin-left:14px}
+.call{border:1px solid var(--line);background:var(--bg2);padding:12px 16px;margin:0 0 18px}
+.call b{color:var(--gold2);font-weight:500}
+.ans{font:500 clamp(23px,3vw,28px)/1.35 var(--serif);border-block:1px solid var(--line);padding:18px 0;margin:8px 0 18px}
+@media(max-width:860px){
+.lab{display:block}
+.meter{position:sticky;top:0;z-index:5;margin:0 -20px 14px;outline:0;border-width:1px 0;padding:8px 20px;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px}
+.meter h2,.meter .note{display:none}
+.meter div.r{display:block;border:0;padding:0;font-size:13px;color:var(--mute);line-height:1.3}
+.meter b,.meter .r.c b{display:block;font-size:25px}
+.bench{padding:18px 16px;min-height:0}}
+</style>
+<div class="wrap">
+<div class="modes" id="modes" role="group" aria-label="Way of answering"></div>
+<div class="lab">
+<aside class="meter" aria-label="Token and cost meter">
+<h2>The meter</h2>
+<div class="r"><span>Tokens in</span><b id="mi">0</b></div>
+<div class="r"><span>Tokens out</span><b id="mo">0</b></div>
+<div class="r c"><span>Cost so far</span><b id="mc">$0</b></div>
+<p class="note">Uses the sample prices set further down.</p>
+</aside>
+<section class="bench">
+<div class="ctl"><button id="prev">Back</button><button id="next" class="main">Next step</button><button id="play">Play</button><span class="note" id="pos"></span></div>
+<div class="rail" id="rail" aria-hidden="true"></div>
+<div id="stage" aria-live="polite"></div>
+</section>
+</div>
+<p class="note" style="margin:14px 0 48px">Everything here is a recorded sample, not a live model. Token counts, probabilities and the claim itself are illustrative.</p>
+</div>
+
+<style>
+.band{background:var(--bg2);border-block:1px solid var(--line);padding:48px 0}
+.band h2,.end h2{font-size:clamp(32px,4.2vw,44px)}
+.scale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px;align-items:start}
+label{display:block;margin-bottom:18px}
+label output{float:right;color:var(--gold2)}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);display:block;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=number]{display:block;width:100%;height:44px;background:var(--bg);border:1px solid var(--line);padding:0 12px;margin-top:4px}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;margin:0}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.big{border-top:1px solid var(--line);padding:16px 0 18px}
+.big div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big h3{font-size:25px;margin:0}
+.big b{font:600 clamp(32px,4.6vw,46px)/1 var(--serif);font-variant-numeric:lining-nums;color:var(--gold2)}
+.big u{display:block;height:14px;margin:10px 0 8px;background:rgba(77,95,156,.22);text-decoration:none}
+.big s{display:block;height:100%;background:var(--gold);min-width:2px;transition:width .4s}
+.big p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:760px){.scale{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<div class="band"><div class="wrap">
+<h2>Now give it to everyone</h2>
+<div class="scale">
+<div>
+<label for="users">People per day <output id="uo"></output><input type="range" id="users" min="2" max="5" step="0.1" value="4"></label>
+<label for="qs">Questions each <output id="qo"></output><input type="range" id="qs" min="1" max="10" value="1"></label>
+<div class="two"><label for="pi">$ per million in<input type="number" id="pi" min="0" step="0.1" value="3"></label><label for="po">$ per million out<input type="number" id="po" min="0" step="0.1" value="15"></label></div>
+<label class="chk" for="cache"><input type="checkbox" id="cache"><span>Turn on prompt caching</span></label>
+<p class="note">Prices are samples, so type in your provider's current rates. With caching on, input the agent resends within a question is billed at 10% of the input price. Real discounts and cache write fees vary. Months are 30 days, model tokens only: hosting, search and support are extra.</p>
+</div>
+<div id="big"></div>
+</div></div></div>
+
+<style>
+.end{padding-top:48px;padding-bottom:56px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+.cols h3{font-size:26px;color:var(--gold2)}.cols p{margin:0;color:var(--mute)}
+.truth{border-top:1px solid var(--line);margin-top:36px;padding-top:24px;max-width:46em}
+.more{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.more a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--gold);text-decoration:none}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:20px}}
+</style>
+<div class="wrap end">
+<h2>What to ask before you sign off</h2>
+<div class="cols">
+<div><h3>Does it need an agent?</h3><p>If the answer sits in a document, RAG may be enough. Pay for the loop only when the AI has to look things up in several systems.</p></div>
+<div><h3>How many steps, at most?</h3><p>Every extra step resends what came before. A step limit is a budget control as much as a safety one.</p></div>
+<div><h3>What is a right answer worth?</h3><p>Compare the cost per question with the call or email it replaces, not with the cheapest model.</p></div>
+</div>
+<div class="truth"><h3 style="font-size:28px">What this page can't show</h3><p style="color:var(--mute)">You can see what goes in, what comes out and what it costs. You can't see true inner thinking. When a model writes out its reasoning, that text is also generated word by word, and it may not match what happened inside.</p></div>
+<div class="more"><a href="/garage/ai-token-cost-simulator/">Try the token cost simulator</a><a href="/#garage">Back to the Garage</a></div>
+</div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),n=x=>Math.round(x).toLocaleString('en-US');
+const SYS=['Instructions from the company',400],Q=['Your question',7],TOOLS=['Descriptions of the tools',900];
+const M=[
+{name:'Plain model',base:[SYS,Q],loop:[],out:120,
+ get:'A general answer that knows nothing about this customer.',
+ words:[['likely',41],['covered',27],['not',18],['usually',14]],
+ pred:'With no policy to read, several words look almost equally good. The model picks one, adds it to the text and predicts again, all the way to the end.',
+ ans:'It depends. Many home policies cover sudden leaks but not slow ones. Please check your policy.'},
+{name:'RAG',base:[SYS,Q,['Four policy extracts',1800]],loop:[],out:150,search:1,
+ get:'An answer from the real policy, but not from the customer’s own claim.',
+ words:[['covered',72],['likely',16],['not',8],['usually',4]],
+ pred:'The policy extracts are now in front of the model, so one word pulls ahead. The model is the same. The context is better.',
+ ans:'Clause 4.2 covers sudden pipe bursts. Gradual leaks are excluded. If yours was a burst, it should be covered.'},
+{name:'Agent',base:[SYS,TOOLS,Q],out:220,
+ loop:[['Find the customer','Customer record',500,'Who is asking, and which policy do they hold?'],['Search the policy','Policy clauses',1800,'What does that policy say about water?'],['Read the claim report','Claim report',700,'Was it a burst or a slow leak?'],['Work out the payout','Payout result',300,'What is left after the excess?']],
+ get:'A decision for this customer, with the amount.',
+ words:[['covered',94],['likely',3],['not',2],['usually',1]],
+ pred:'It has now read the customer record, the policy and the claim report. There is little left to guess.',
+ ans:'Yes. The pipe burst on 3 December is covered under clause 4.2. The repair is $4,200, less your $500 excess, so expect $3,700.'}];
+const ASK=60;
+const sum=b=>b.reduce((t,x)=>t+x[1],0);
+for(const m of M){
+ let ctx=m.base.map(b=>[...b,1]),prev=0;m.calls=[];
+ for(const l of m.loop){
+  m.calls.push({ctx,in:sum(ctx),old:prev,out:ASK});prev=sum(ctx);
+  ctx=[...ctx.map(b=>[b[0],b[1],0]),['Request: '+l[0].toLowerCase(),ASK,1],[l[1],l[2],1]];
+ }
+ m.calls.push({ctx,in:sum(ctx),old:prev,out:m.out});
+ m.steps=[{k:'tok',c:0}];
+ if(m.search)m.steps.push({k:'search',c:0});
+ if(m.loop.length){m.steps.push({k:'tools',c:0});m.loop.forEach((l,i)=>m.steps.push({k:'loop',i,c:i+1}));}
+ else m.steps.push({k:'ctx',c:0,sent:1});
+ m.steps.push({k:'pred',c:m.calls.length},{k:'ans',c:m.calls.length});
+}
+let S={m:0,s:0},timer=0,shown=[0,0,0];
+const price=i=>Math.max(0,parseFloat($(i).value)||0);
+function total(m,count,sent){
+ let i=0,o=0,c=0;const a=price('pi')/1e6,b=price('po')/1e6;
+ m.calls.forEach((k,j)=>{
+  if(j<count||(sent&&j===count)){i+=k.in;c+=$('cache').checked?(k.in-k.old+k.old*.1)*a:k.in*a}
+  if(j<count){o+=k.out;c+=k.out*b}});
+ return[i,o,c];
+}
+const bars=(b,max)=>b.map(x=>`<div class="bar ${x[2]?'new':''}"><span>${x[0]}</span><em>${n(x[1])}</em><u><s style="width:${Math.max(.8,x[1]/max*100)}%"></s></u></div>`).join('');
+const V={
+tok:()=>`<h3>Your question becomes tokens</h3><p>AI doesn't read words the way we do. It breaks text into small pieces called tokens, and each piece becomes a number. Tokens are also what you are billed for.</p><div class="toks">${['Is','my','water','damage','claim','covered','?'].map((t,i)=>`<span style="animation-delay:${i*.09}s">${t}<small>token ${i+1}</small></span>`).join('')}</div><p>Seven tokens so far, and nothing has been sent yet. Real models split text in slightly different ways.</p>`,
+search:()=>`<h3>First, it searches your documents</h3><p>The question is matched by meaning against the policy library. The four closest extracts win a seat in the prompt. The search has its own small cost, which this meter leaves out.</p>${[['Clause 4.2, burst pipes',91],['Clause 4.5, gradual leaks',86],['Section 7, how to claim',74],['Section 2, your excess',69],['Clause 9.1, garden walls',22]].map((x,i)=>`<div class="bar ${i<4?'new':''}"><span>${x[0]}</span><em>${x[1]}% match</em><u><s style="width:${x[1]}%"></s></u></div>`).join('')}`,
+ctx:m=>{const c=m.calls[0];return`<h3>You typed 7 tokens. The model reads ${n(c.in)}.</h3><p>Everything the model needs travels with your question, every single time. It has no memory of its own between calls.</p>${bars(c.ctx,Math.max(...c.ctx.map(x=>x[1])))}`},
+tools:m=>`<h3>An agent starts with a toolbox</h3><p>Before it does anything, the model must be told which tools exist and how to use them. Those descriptions are tokens too.</p>${bars(m.calls[0].ctx,900)}<p>Next, the loop begins. The agent picks a tool, reads the result and decides again.</p>`,
+loop:(m,s)=>{const l=m.loop[s.i],c=m.calls[s.i];return`<h3>Trip ${s.i+1}: ${l[0].toLowerCase()}</h3><p>${l[3]}</p><div class="call">The model reads <b>${n(c.in)} tokens</b> and asks for a tool: <b>${l[0].toLowerCase()}</b>. The result adds <b>${n(l[2])}</b> more to the next trip.</div><p class="key"><i></i><span>New this trip</span><i class="o"></i>Sent again</p>${bars(c.ctx,1800)}`},
+pred:m=>`<h3>It predicts one word at a time</h3>${m.loop.length?`<p>Trip 5 sends ${n(m.calls[4].in)} tokens, and this time the agent answers.</p>`:''}<p class="ans">Your claim is <span style="color:var(--gold)">${m.words[0][0]}</span></p>${m.words.map((w,i)=>`<div class="bar ${i?'':'new'}"><span>${w[0]}</span><em>${w[1]}%</em><u><s style="width:${w[1]}%"></s></u></div>`).join('')}<p>${m.pred}</p>`,
+ans:m=>{const t=total(m,m.calls.length),k=t[2]/total(M[0],1)[2];return`<h3>The answer, and the bill</h3><p class="ans">${m.ans}</p><p>${m.get}</p>${m.loop.length?`<p>Each trip resent everything before it, so five trips added up to ${n(t[0])} input tokens:</p>${m.calls.map((c,i)=>`<div class="bar ${i===4?'new':''}"><span>Trip ${i+1}</span><em>${n(c.in)}</em><u><s style="width:${c.in/m.calls[4].in*100}%"></s></u></div>`).join('')}`:''}${m!==M[0]&&isFinite(k)?`<p>That is about <strong style="color:var(--gold2)">${k<10?k.toFixed(1):n(k)} times</strong> the cost of the plain model.</p>`:''}<p class="note">Answer shown shortened.</p>`}};
+const cost=c=>c?'$'+c.toFixed(4):'$0';
+function meter(){
+ const m=M[S.m],s=m.steps[S.s],to=total(m,s.c,s.sent),from=shown,t0=performance.now();
+ const put=v=>{shown=v;$('mi').textContent=n(v[0]);$('mo').textContent=n(v[1]);$('mc').textContent=cost(v[2])};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return put(to);
+ const id=meter.id=(meter.id||0)+1;
+ const f=t=>{if(id!==meter.id)return;const p=Math.min(1,Math.max(0,(t-t0)/600));put(p===1?to:to.map((x,i)=>from[i]+(x-from[i])*p));if(p<1)requestAnimationFrame(f)};
+ requestAnimationFrame(f);
+}
+function draw(){
+ const m=M[S.m],s=m.steps[S.s],L=m.steps.length;
+ [...$('modes').children].forEach((b,i)=>{b.classList.toggle('on',i===S.m);b.setAttribute('aria-pressed',i===S.m)});
+ $('rail').innerHTML=m.steps.map((_,i)=>`<i class="${i<=S.s?'d':''}"></i>`).join('');
+ $('pos').textContent=`Step ${S.s+1} of ${L}`;
+ $('prev').disabled=!S.s;
+ $('next').textContent=S.s<L-1?'Next step':S.m<2?'Try '+M[S.m+1].name:'Start again';
+ $('stage').innerHTML=V[s.k](m,s);meter();
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
+function go(){
+ if(S.s<M[S.m].steps.length-1)S.s++;else{S.m=(S.m+1)%3;S.s=0}
+ draw();
+}
+function scale(){
+ const raw=10**$('users').value,p=10**(Math.floor(Math.log10(raw)+1e-9)-1),u=Math.round(raw/p)*p,q=+$('qs').value;
+ $('uo').textContent=n(u);$('qo').textContent=q;
+ const c=M.map(m=>total(m,m.calls.length)[2]),mx=Math.max(...c)||1;
+ $('big').innerHTML=M.map((m,i)=>`<div class="big"><div><h3>${m.name}</h3><b>$${n(c[i]*u*q*30)}</b></div><u><s style="width:${c[i]/mx*100}%"></s></u><p>${cost(c[i])} a question. ${m.get}</p></div>`).join('')+'<p class="note">Cost per month.</p>';
+}
+$('modes').innerHTML=M.map(m=>`<button>${m.name}</button>`).join('');
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>{stop();S={m:i,s:0};draw()});
+$('next').onclick=()=>{stop();go()};
+$('prev').onclick=()=>{stop();S.s--;draw()};
+$('play').onclick=()=>{
+ if(timer)return stop();
+ if(S.s===M[S.m].steps.length-1){S.s=0;draw()}
+ $('play').textContent='Pause';
+ timer=setInterval(()=>{go();if(S.s===M[S.m].steps.length-1)stop()},5000);
+};
+['users','qs','pi','po','cache'].forEach(i=>$(i).addEventListener('input',()=>{scale();if(i==='pi'||i==='po'||i==='cache')draw()}));
+draw();scale();
+}
+</script>
+<script src="/season.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "08298412a26140ec83a6fe3aee7f9b10"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
